@@ -1,0 +1,123 @@
+/* ============================================================================
+ * style.css - Problem Set 5, Part 3: styling of the IoT Weather Station
+ * Author : Mohand BETTIOUI
+ * ========================================================================== */
+
+:root {
+  --primary: #0b5e7a;
+  --primary-dark: #08465b;
+  --temp: #d9480f;
+  --hum: #1971c2;
+  --danger: #c92a2a;
+  --text: #1f2933;
+  --muted: #64707d;
+  --bg: #eef3f6;
+  --white: #fff;
+  --border: #d8e1e7;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(16, 42, 67, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container { width: min(1100px, 100% - 2rem); margin: 0 auto; }
+
+/* Header and footer */
+.site-header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: var(--white); padding: 1.3rem 0; }
+.header-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.site-header h1 { margin: 0; font-size: 1.7rem; }
+.site-header p { margin: 0.15rem 0 0; opacity: 0.9; }
+.status-pill { background: rgba(255, 255, 255, 0.15); border-radius: 20px; padding: 0.3rem 0.9rem; font-size: 0.9rem; font-weight: 600; }
+.status-pill.ok::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #69db7c; margin-right: 0.45rem; }
+.status-pill.ko::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #ff8787; margin-right: 0.45rem; }
+.site-footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 1.5rem 0 2rem; }
+.site-footer a { color: var(--primary); }
+
+main { padding: 1.5rem 0; display: grid; gap: 1.25rem; }
+main > * { min-width: 0; }
+
+/* Cards */
+.card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.3rem 1.5rem; }
+.card h2 { margin: 0; font-size: 1.2rem; color: var(--primary-dark); }
+.current-head, .section-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+
+/* Current reading */
+.current-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.metric { background: #f6f9fb; border-radius: 10px; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.metric-label { color: var(--muted); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.metric-value { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
+.metric-value small { font-size: 1.1rem; font-weight: 600; margin-left: 0.2rem; color: var(--muted); }
+.metric:nth-child(1) .metric-value { color: var(--temp); }
+.metric:nth-child(2) .metric-value { color: var(--hum); }
+.meta-value { font-size: 1.15rem; font-weight: 600; }
+.bar { display: block; height: 6px; background: #dbe7f3; border-radius: 3px; overflow: hidden; margin-top: 0.4rem; }
+.bar span { display: block; height: 100%; width: 0; background: var(--hum); transition: width 0.4s; }
+.message { min-height: 1.5rem; margin: 0.9rem 0 0; font-weight: 600; }
+.message.success { color: #2b8a3e; }
+.message.error { color: var(--danger); }
+.hint { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+/* Buttons and badges */
+.btn { min-height: 42px; padding: 0 1.2rem; font: inherit; font-weight: 600; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-primary:disabled { opacity: 0.65; cursor: wait; }
+.btn-light { background: var(--white); color: var(--text); border-color: var(--border); }
+.btn-light:hover { background: #f1f5f8; }
+.btn-delete { min-height: 32px; padding: 0 0.7rem; font-size: 0.85rem; background: #fff0f0; color: var(--danger); border-color: #ffc9c9; }
+.badge { display: inline-block; width: fit-content; padding: 0.1rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+.badge-auto { background: #e7f5ff; color: var(--hum); }
+.badge-manual { background: #fff4e6; color: #c2410c; }
+
+/* Statistics */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-bottom: 1rem; }
+.stat { border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.9rem; }
+.stat-value { display: block; font-size: 1.4rem; font-weight: 700; }
+.stat-label { color: var(--muted); font-size: 0.85rem; }
+
+/* Charts */
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 1rem; }
+.chart { margin: 0; border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.8rem 0.4rem; }
+.chart figcaption { font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .grid line { stroke: #e9eef2; }
+.chart .axis text { fill: var(--muted); font-size: 12px; }
+.chart .line-temp { fill: none; stroke: var(--temp); stroke-width: 2.5; }
+.chart .line-hum { fill: none; stroke: var(--hum); stroke-width: 2.5; }
+.chart .dot-temp { fill: var(--temp); }
+.chart .dot-hum { fill: var(--hum); }
+.chart .no-data { fill: var(--muted); font-size: 14px; }
+
+/* Tables */
+.table-wrapper { overflow-x: auto; position: relative; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { background: #eaf3f7; color: var(--primary-dark); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+tbody tr:nth-child(even) { background: #fafcfd; }
+tbody tr.new { animation: flash 1.5s ease-out; }
+@keyframes flash { from { background: #fff3bf; } to { background: transparent; } }
+td.num { font-variant-numeric: tabular-nums; }
+td.actions { text-align: right; }
+.empty { text-align: center; color: var(--muted); padding: 1rem 0 0.3rem; margin: 0; }
+
+details summary { cursor: pointer; list-style-position: inside; }
+details summary h2 { display: inline; }
+details[open] summary { margin-bottom: 0.8rem; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .current-values, .charts { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .metric-value { font-size: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

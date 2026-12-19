@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Weather Station | Mohand BETTIOUI</title>
+  <meta name="description" content="IoT Weather Monitoring: temperature and humidity collected every hour from Open-Meteo and stored in MongoDB.">
+  <meta name="author" content="Mohand BETTIOUI">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230b5e7a'/%3E%3Cpath%20d='M14%206a3%203%200%200%201%206%200v12a6%206%200%201%201-6%200z'%20fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <div>
+        <h1>IoT Weather Station</h1>
+        <p>Temperature and humidity collection system &ndash; <span id="location">Alger</span></p>
+      </div>
+      <p class="status-pill" id="dbStatus" role="status">Connecting&hellip;</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Current reading + Fetch Now -->
+    <section class="current card" aria-labelledby="currentTitle">
+      <div class="current-head">
+        <h2 id="currentTitle">Current reading</h2>
+        <button type="button" id="fetchBtn" class="btn btn-primary">Fetch Now</button>
+      </div>
+      <div class="current-values">
+        <div class="metric">
+          <span class="metric-label">Temperature</span>
+          <span class="metric-value"><span id="curTemp">&ndash;</span><small>&deg;C</small></span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Humidity</span>
+          <span class="metric-value"><span id="curHum">&ndash;</span><small>%</small></span>
+          <span class="bar" aria-hidden="true"><span id="humBar"></span></span>
+        </div>
+        <div class="metric meta">
+          <span class="metric-label">Measured</span>
+          <span id="curTime" class="meta-value">&ndash;</span>
+          <span id="curSource" class="badge"></span>
+        </div>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <p class="hint" id="autoInfo"></p>
+    </section>
+
+    <!-- Last 24 hours: summary, charts and table -->
+    <section class="card" aria-labelledby="dayTitle">
+      <div class="section-head">
+        <h2 id="dayTitle">Last 24 hours</h2>
+        <button type="button" id="refreshBtn" class="btn btn-light">Refresh</button>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat"><span class="stat-value" id="stCount">0</span><span class="stat-label">readings</span></div>
+        <div class="stat"><span class="stat-value" id="stMin">&ndash;</span><span class="stat-label">min &deg;C</span></div>
+        <div class="stat"><span class="stat-value" id="stMax">&ndash;</span><span class="stat-label">max &deg;C</span></div>
+        <div class="stat"><span class="stat-value" id="stHum">&ndash;</span><span class="stat-label">avg humidity %</span></div>
+      </div>
+
+      <div class="charts">
+        <figure class="chart">
+          <figcaption>Temperature (&deg;C)</figcaption>
+          <svg id="chartTemp" viewBox="0 0 600 200" role="img" aria-label="Temperature over the last 24 hours"></svg>
+        </figure>
+        <figure class="chart">
+          <figcaption>Humidity (%)</figcaption>
+          <svg id="chartHum" viewBox="0 0 600 200" role="img" aria-label="Humidity over the last 24 hours"></svg>
+        </figure>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date and time</th>
+              <th scope="col">Temperature (&deg;C)</th>
+              <th scope="col">Humidity (%)</th>
+              <th scope="col">Collection</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="dayBody"></tbody>
+        </table>
+      </div>
+      <p id="dayEmpty" class="empty" hidden>No reading in the last 24 hours. Click &laquo; Fetch Now &raquo;.</p>
+    </section>
+
+    <!-- All stored readings -->
+    <section class="card" aria-labelledby="allTitle">
+      <details id="allDetails">
+        <summary><h2 id="allTitle">All stored readings (<span id="allCount">0</span>)</h2></summary>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date and time</th>
+                <th scope="col">Temperature (&deg;C)</th>
+                <th scope="col">Humidity (%)</th>
+                <th scope="col">Collection</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="allBody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Mohand BETTIOUI &ndash; Web Technologies, Problem Set 5 (Part 3) &middot; Data: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
